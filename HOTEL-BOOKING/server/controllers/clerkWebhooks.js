@@ -17,12 +17,12 @@ const clerkWebhooks = async (req,res)=>{
 
         const userData = {
             _id: data.id,
-            email: data.email_addresses[0].email_addresses,
+            email: data.email_addresses[0].email_address,
             username: data.first_name + " " + data.last_name,
             image: data.image_url,
         }
 
-        switch (key) {
+        switch (type) {
             case "user.created":{
                 await User.create(userData);
                 break;
@@ -32,15 +32,15 @@ const clerkWebhooks = async (req,res)=>{
                 await User.findByIdAndUpdate(data.id,userData);
                 break;
             }
-            case "user.created":{
-                await User.findByIdAndUpdate(data.id);
+            case "user.deleted":{
+                await User.findByIdAndDelete(data.id);
                 break;
             }   
         
             default:
                 break;
         }
-        res.json({success: true, message: "Webhook Received"})
+        res.json({success: true, message: "Webhook Recieved"})
 
     } catch (error) {
         console.log(error.message);
